@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the specific archived release."
+type: software
+title: "Randomiser"
+authors:
+  - family-names: "Tzortzakakis"
+    given-names: "Ioannis"
+abstract: "Web-based randomiser application."
+repository-code: "https://github.com/itzortzak/randomiser"
+keywords:
+  - "randomisation"
+  - "web application"
