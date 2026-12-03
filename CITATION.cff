@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the specific archived release."
 type: software
+version: "1.0.2"
+license: MIT
 title: "Randomiser"
 authors:
   - family-names: "Tzortzakakis"
