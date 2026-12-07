@@ -53,3 +53,26 @@ test('history truncation does not affect the current pool',()=>{
   assert.equal(s.history.length,10000);
   assert.ok(!C.drawAll(s).includes(n));
 });
+
+test('groups contain every integer exactly once and are balanced',()=>{
+  const groups=C.makeGroups(1,25,4);
+  assert.deepEqual(groups.map(g=>g.length),[7,6,6,6]);
+  assert.deepEqual(groups.flat().sort((a,b)=>a-b),Array.from({length:25},(_,i)=>i+1));
+});
+test('groups support negative values and one participant per group',()=>{
+  const groups=C.makeGroups(-2,2,5);
+  assert.equal(groups.length,5);
+  assert.ok(groups.every(g=>g.length===1));
+  assert.deepEqual(groups.flat().sort((a,b)=>a-b),[-2,-1,0,1,2]);
+});
+test('groups reject invalid count and excessive size',()=>{
+  for(const n of [0,1.5,26,NaN]) assert.throws(()=>C.makeGroups(1,25,n));
+  assert.throws(()=>C.makeGroups(1,1001,4));
+  assert.throws(()=>C.makeGroups(1,1000,101));
+});
+test('group allocation is independent from draw state',()=>{
+  const s=C.newRound(1,25,true);C.pick(s,()=>0);
+  const snapshot=JSON.stringify(s);
+  C.makeGroups(s.min,s.max,4);
+  assert.equal(JSON.stringify(s),snapshot);
+});
