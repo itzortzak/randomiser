@@ -17,7 +17,7 @@ The session is stored in this browser when local storage is available. There is 
 ## Development
 
 Serve the repository directory with a static HTTP server, or use GitHub Pages.
-Run `node --test tests/core.test.cjs` with Node.js 22.
+Run `node --test tests/*.test.cjs` with Node.js 22.
 The draw logic uses uniform array index selection with Math.random and swap-and-pop removal. It is intended for educational use, not cryptographic or legally regulated lotteries.
 
 ## Greek / English and number-only groups
@@ -30,6 +30,14 @@ Choose countdown (1–1,440 whole minutes, with 1/3/5/10/15 minute presets) or s
 
 Open Presentation view to display the current draw, numeric groups or timer at larger sizes. Controls remain available in the presentation dialog. Native full screen is optional and may be unsupported on some browsers; the presentation dialog works separately when supported. Close or press Escape to return to the ordinary view.
 
+## Offline use and installation
+
+Open the app over HTTPS at least once with a working internet connection and wait for the offline-ready message. The service worker precaches the app shell; it does not cache unrelated sites or repositories. Draws, groups, timer and CSV export then work offline while browser storage remains available. External citation and release links still require a connection. Browser storage can be evicted; a fresh visit may be required. Install from the browser menu when available; on iOS, use Safari Share → Add to Home Screen. When a new shell is ready, close all Randomiser windows and reopen to activate the update. Developers must change the service worker VERSION whenever app shell files change.
+
+## Accessibility and performance
+
+Includes labeled form controls, visible keyboard focus, a skip link, minimum button heights, keyboard-scrollable history, localized status messages, reduced-motion and forced-colors styles, and timer polling only while running. These changes target accessibility; they are not a certification of WCAG 2.2 AA conformance. Manual assistive-technology and browser tests remain necessary.
+
 ## Planned v1.1.0
 
 - Explicit round lifecycle, bounded safe integer ranges and persistent session.
@@ -37,7 +45,8 @@ Open Presentation view to display the current draw, numeric groups or timer at l
 - Automated regression tests.
 - Bilingual Greek/English UI and balanced number-only groups.
 - Classroom presentation view, countdown and stopwatch with optional sound.
-- Further planned: offline support, accessibility audit and browser validation. Class lists are explicitly out of scope.
+- Offline shell and installation support, accessibility improvements and offline unit tests.
+- Further planned: real browser and assistive-technology validation. Class lists are explicitly out of scope.
 
 ## Citation and licence
 
