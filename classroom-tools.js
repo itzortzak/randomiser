@@ -2,7 +2,7 @@
 'use strict';
 (function(){
   const dialog=$('projector');
-  let timer=C.createTimer(300),soundContext=null,soundFailed=false,notified=false,view='numbers',projectMessage='';
+  let timer=C.createTimer(300),soundContext=null,soundFailed=false,notified=false,view='numbers',projectMessage='',timerInvalid=false;
   const now=()=>performance.now();
   function armSound(){
     if(!$('timerSound').checked)return;
@@ -31,10 +31,10 @@
       if($(id).textContent!==value)$(id).textContent=value;
       $(id).classList.toggle('finished',reading.finished);
     }
-    const message=t(status)+(soundFailed&&$('timerSound').checked?' · '+t('soundUnavailable'):'');
+    const message=t(timerInvalid?'timerInvalid':status)+(soundFailed&&$('timerSound').checked?' · '+t('soundUnavailable'):'');
     for(const id of ['timerStatus','projectTimerStatus'])if($(id).textContent!==message)$(id).textContent=message;
     for(const id of ['timerStart','projectStart']){
-      $(id).disabled=reading.running||reading.finished;
+      $(id).disabled=timerInvalid||reading.running||reading.finished;
       $(id).textContent=t(timer.elapsed&&!reading.finished?'resume':'start');
     }
     for(const id of ['timerPause','projectPause'])$(id).disabled=!reading.running;
@@ -45,12 +45,13 @@
   function configure(){
     const mode=$('timerMode').value,minutes=Number($('timerMinutes').value);
     if(mode==='down'&&(!Number.isInteger(minutes)||minutes<1||minutes>1440)){
-      $('timerMinutes').setAttribute('aria-invalid','true');$('timerStatus').textContent=t('timerInvalid');return false;
+      timerInvalid=true;$('timerMinutes').setAttribute('aria-invalid','true');refreshTimer();return false;
     }
-    $('timerMinutes').removeAttribute('aria-invalid');
+    timerInvalid=false;$('timerMinutes').removeAttribute('aria-invalid');
     timer=C.createTimer(mode==='up'?300:minutes*60,mode);notified=false;refreshTimer();return true;
   }
   function start(){
+    if(timerInvalid)return;
     if($('timerMode').value!==timer.mode||(timer.mode==='down'&&Number($('timerMinutes').value)*60000!==timer.duration)){
       if(!configure())return;
     }
@@ -59,13 +60,14 @@
   function pause(){C.timerPause(timer,now());refreshTimer();}
   function reset(){if(!configure())return;C.timerReset(timer);notified=false;refreshTimer();}
   $('timerMode').addEventListener('change',configure);
-  $('timerMinutes').addEventListener('change',configure);
+  $('timerMinutes').addEventListener('input',configure);
   $('presets').addEventListener('click',e=>{const b=e.target.closest('button[data-minutes]');if(!b||b.disabled)return;$('timerMinutes').value=b.dataset.minutes;configure();});
   $('timerSound').addEventListener('change',()=>{soundFailed=false;armSound();refreshTimer();});
   for(const id of ['timerStart','projectStart'])$(id).addEventListener('click',start);
   for(const id of ['timerPause','projectPause'])$(id).addEventListener('click',pause);
   for(const id of ['timerReset','projectResetTimer'])$(id).addEventListener('click',reset);
   function refreshProject(){
+    if(!dialog.open && !dialog.isConnected)return;
     const source=$('result'),target=$('projectResult');
     if(target.textContent!==source.textContent)target.textContent=source.textContent;
     target.classList.toggle('message',source.classList.contains('message'));
