@@ -17,3 +17,7 @@ jobs:
       - run: node --test tests/core.test.cjs
       - name: Validate inline JavaScript syntax
         run: node -e "const fs=require('node:fs');const vm=require('node:vm');for(const m of fs.readFileSync('index.html','utf8').matchAll(/<script>([\\s\\S]*?)<\\/script>/g))new vm.Script(m[1]);"
+      - name: Validate external scripts
+        run: |
+          node --check randomiser-core.js
+          node --check classroom-tools.js
