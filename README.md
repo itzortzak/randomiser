@@ -1,2 +1,32 @@
-# randomiser
-randomiser web app
+# Randomiser
+
+A lightweight classroom tool for drawing integers with or without replacement.
+[Open the published app](https://itzortzak.github.io/randomiser/).
+
+## Use
+
+1. Enter two whole-number limits (inclusive; at most 10,000 integers).
+2. Select **No repeats** for sampling without replacement, or deselect it for independent draws.
+3. Select **Generate** to draw a number, or **Draw all remaining** for a random ordering of the remaining pool.
+4. **New round** restores the pool and keeps the history. Changing limits or sampling mode also starts a new round.
+5. **Clear history** clears the recorded draws without restoring the pool.
+6. **Export history (CSV)** downloads up to the latest 10,000 recorded draws; the screen shows the latest 100.
+
+The session is stored in this browser when local storage is available. There is no account, server-side storage, analytics or transmission of draw history by the application code. If browser storage is blocked, the session is temporary. Do not enter personal data in a shared classroom environment.
+
+## Development
+
+Serve the repository directory with a static HTTP server, or use GitHub Pages.
+Run `node --test tests/core.test.cjs` with Node.js 22.
+The draw logic uses uniform array index selection with Math.random and swap-and-pop removal. It is intended for educational use, not cryptographic or legally regulated lotteries.
+
+## Planned v1.1.0
+
+- Explicit round lifecycle, bounded safe integer ranges and persistent session.
+- Independent draw history and CSV export.
+- Automated regression tests.
+- Further planned: Greek/English UI, class lists and projector view.
+
+## Citation and licence
+
+See [CITATION.cff](CITATION.cff), [releases](https://github.com/itzortzak/randomiser/releases) and [MIT licence](LICENSE). The earlier archived release has DOI [10.5281/zenodo.18974863](https://doi.org/10.5281/zenodo.18974863).
