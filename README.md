@@ -24,13 +24,20 @@ The draw logic uses uniform array index selection with Math.random and swap-and-
 
 Select Ελληνικά or English from the language menu; the choice is stored locally when available. Group allocation uses the full inclusive numeric range, independently of draw history. Enter a group count (1–100, no more than the number of participants). Up to 1,000 numbers are supported; each appears exactly once, with group sizes differing by at most one. Export the allocation as a separate CSV. Groups are temporary and do not alter the draw pool. The app does not accept or store names or class rosters.
 
+## Activity timer and classroom presentation
+
+Choose countdown (1–1,440 whole minutes, with 1/3/5/10/15 minute presets) or stopwatch. Start, pause, resume or reset independently of numeric draws. The timer computes elapsed time rather than counting interval callbacks; it is temporary and resets when the page is reloaded. Optional sound is off by default and subject to browser audio permissions; a visual end notification remains available.
+
+Open Presentation view to display the current draw, numeric groups or timer at larger sizes. Controls remain available in the presentation dialog. Native full screen is optional and may be unsupported on some browsers; the presentation dialog works separately when supported. Close or press Escape to return to the ordinary view.
+
 ## Planned v1.1.0
 
 - Explicit round lifecycle, bounded safe integer ranges and persistent session.
 - Independent draw history and CSV export.
 - Automated regression tests.
 - Bilingual Greek/English UI and balanced number-only groups.
-- Further planned: projector view, timer, offline support and browser validation. Class lists are explicitly out of scope.
+- Classroom presentation view, countdown and stopwatch with optional sound.
+- Further planned: offline support, accessibility audit and browser validation. Class lists are explicitly out of scope.
 
 ## Citation and licence
 
