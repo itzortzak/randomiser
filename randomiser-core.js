@@ -40,6 +40,17 @@
     while(s.pool.length) out.push(pick(s,rng));
     return out;
   }
+  function makeGroups(min,max,count,rng=Math.random){
+    ({min,max}=parseRange(min,max));
+    const size=max-min+1;
+    if(size>1000) throw new Error('Groups support up to 1,000 numbers.');
+    if(!Number.isSafeInteger(count)||count<1||count>Math.min(size,100)) throw new Error('Choose a valid number of groups (1–100, no more than participants).');
+    const values=Array.from({length:size},(_,i)=>min+i);
+    for(let i=values.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[values[i],values[j]]=[values[j],values[i]];}
+    const groups=Array.from({length:count},()=>[]);
+    values.forEach((v,i)=>groups[i%count].push(v));
+    return groups;
+  }
   function clearHistory(s){s.history=[];}
   function restore(raw){
     try{
@@ -54,5 +65,5 @@
       return {min:s.min,max:s.max,noRepeats:s.noRepeats,pool:s.pool,history:s.history,last:s.last};
     }catch{return null;}
   }
-  return {MAX_RANGE,HISTORY_LIMIT,parseRange,newRound,pick,drawAll,clearHistory,restore};
+  return {MAX_RANGE,HISTORY_LIMIT,parseRange,newRound,pick,drawAll,makeGroups,clearHistory,restore};
 });
