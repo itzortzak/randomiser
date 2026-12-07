@@ -76,3 +76,28 @@ test('group allocation is independent from draw state',()=>{
   C.makeGroups(s.min,s.max,4);
   assert.equal(JSON.stringify(s),snapshot);
 });
+
+test('countdown uses elapsed time, not interval count',()=>{
+  const t=C.createTimer(5);assert.equal(C.timerReading(t,0).seconds,5);
+  assert.equal(C.timerStart(t,100),true);assert.equal(C.timerStart(t,200),false);
+  assert.equal(C.timerReading(t,2100).seconds,3);
+  assert.deepEqual(C.timerReading(t,6100),{seconds:0,finished:true,running:false});
+  C.timerPause(t,6100);assert.equal(C.timerStart(t,7000),false);
+});
+test('timer pause and resume preserve fractional elapsed time',()=>{
+  const t=C.createTimer(10);C.timerStart(t,1000);C.timerPause(t,2500);
+  assert.equal(C.timerReading(t,8000).seconds,9);
+  C.timerStart(t,10000);assert.equal(C.timerReading(t,12500).seconds,6);
+  C.timerReset(t);assert.deepEqual(C.timerReading(t,20000),{seconds:10,finished:false,running:false});
+});
+test('stopwatch counts upward without countdown cap',()=>{
+  const t=C.createTimer(1,'up');C.timerStart(t,100);assert.equal(C.timerReading(t,9100).seconds,9);
+  C.timerPause(t,9100);assert.equal(C.timerReading(t,15000).seconds,9);
+  C.timerStart(t,15000);assert.equal(C.timerReading(t,17000).seconds,11);
+});
+test('timer boundaries and display formatting',()=>{
+  for(const n of [0,-1,1.5,86401,NaN])assert.throws(()=>C.createTimer(n));
+  assert.throws(()=>C.createTimer(60,'bad'));
+  assert.equal(C.formatTimer(0),'00:00');assert.equal(C.formatTimer(65),'01:05');
+  assert.equal(C.formatTimer(3661),'01:01:01');
+});
