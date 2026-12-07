@@ -51,6 +51,34 @@
     values.forEach((v,i)=>groups[i%count].push(v));
     return groups;
   }
+  function createTimer(duration=300,mode='down'){
+    if(!Number.isSafeInteger(duration)||duration<1||duration>86400) throw new Error('Invalid timer duration.');
+    if(mode!=='down'&&mode!=='up') throw new Error('Invalid timer mode.');
+    return {duration:duration*1000,mode,elapsed:0,started:null};
+  }
+  function timerElapsed(timer,now){
+    const elapsed=timer.elapsed+(timer.started===null?0:Math.max(0,now-timer.started));
+    return timer.mode==='down'?Math.min(timer.duration,elapsed):elapsed;
+  }
+  function timerReading(timer,now){
+    const elapsed=timerElapsed(timer,now);
+    return {seconds:timer.mode==='down'?Math.ceil((timer.duration-elapsed)/1000):Math.floor(elapsed/1000),
+      finished:timer.mode==='down'&&elapsed>=timer.duration,
+      running:timer.started!==null&&(timer.mode==='up'||elapsed<timer.duration)};
+  }
+  function timerStart(timer,now){
+    if(timer.started!==null||timerReading(timer,now).finished)return false;
+    timer.started=now;return true;
+  }
+  function timerPause(timer,now){
+    timer.elapsed=timerElapsed(timer,now);timer.started=null;
+  }
+  function timerReset(timer){timer.elapsed=0;timer.started=null;}
+  function formatTimer(seconds){
+    const h=Math.floor(seconds/3600),m=Math.floor(seconds/60)%60,s=seconds%60;
+    const pad=n=>String(n).padStart(2,'0');
+    return (h?pad(h)+':':'')+pad(m)+':'+pad(s);
+  }
   function clearHistory(s){s.history=[];}
   function restore(raw){
     try{
@@ -65,5 +93,5 @@
       return {min:s.min,max:s.max,noRepeats:s.noRepeats,pool:s.pool,history:s.history,last:s.last};
     }catch{return null;}
   }
-  return {MAX_RANGE,HISTORY_LIMIT,parseRange,newRound,pick,drawAll,makeGroups,clearHistory,restore};
+  return {MAX_RANGE,HISTORY_LIMIT,parseRange,newRound,pick,drawAll,makeGroups,clearHistory,restore,createTimer,timerElapsed,timerReading,timerStart,timerPause,timerReset,formatTimer};
 });
