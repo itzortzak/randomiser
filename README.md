@@ -20,12 +20,17 @@ Serve the repository directory with a static HTTP server, or use GitHub Pages.
 Run `node --test tests/core.test.cjs` with Node.js 22.
 The draw logic uses uniform array index selection with Math.random and swap-and-pop removal. It is intended for educational use, not cryptographic or legally regulated lotteries.
 
+## Greek / English and number-only groups
+
+Select Ελληνικά or English from the language menu; the choice is stored locally when available. Group allocation uses the full inclusive numeric range, independently of draw history. Enter a group count (1–100, no more than the number of participants). Up to 1,000 numbers are supported; each appears exactly once, with group sizes differing by at most one. Export the allocation as a separate CSV. Groups are temporary and do not alter the draw pool. The app does not accept or store names or class rosters.
+
 ## Planned v1.1.0
 
 - Explicit round lifecycle, bounded safe integer ranges and persistent session.
 - Independent draw history and CSV export.
 - Automated regression tests.
-- Further planned: Greek/English UI, class lists and projector view.
+- Bilingual Greek/English UI and balanced number-only groups.
+- Further planned: projector view, timer, offline support and browser validation. Class lists are explicitly out of scope.
 
 ## Citation and licence
 
