@@ -24,7 +24,7 @@ href='data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8"?>
 </svg>'/>
 
 <style>
-  :root { --gap: 12px; --green:#4CAF50; --bg:#f4f6f9; }
+  :root { --gap: 12px; --green:#23723a; --bg:#f4f6f9; }
   * { box-sizing: border-box; }
   body {
     font-family: "Segoe UI", system-ui, Arial, sans-serif;
@@ -37,8 +37,8 @@ href='data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8"?>
   }
   .card {
     background: #fff;
-    width: 380px;
-    max-width: 96vw;
+    width: min(100%, 440px);
+    max-width: 100%;
     padding: 26px;
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0,0,0,.08);
@@ -58,7 +58,7 @@ href='data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8"?>
   }
   .btn:active { transform: translateY(1px); }
   .btn.secondary { background: #6b7280; }
-  .btn.warn { background: #ef4444; }
+  .btn.warn { background: #b42318; }
   .controls { display:grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: var(--gap); }
   #result {
     font-size: 64px; font-weight: 800; text-align: center; color:#111; margin: 14px 0 6px;
@@ -74,6 +74,9 @@ href='data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8"?>
   .history{line-height:1.6}
   button:focus-visible,input:focus-visible{outline:3px solid #227537;outline-offset:3px}
 .app-citation{box-sizing:border-box;width:min(100% - 2rem,70ch);margin:1rem auto;padding:.75rem 1rem;border:1px solid currentColor;border-radius:.65rem;text-align:start;overflow-wrap:anywhere;line-height:1.55}.app-citation summary{cursor:pointer;font-weight:650}.app-citation :focus-visible{outline:2px solid currentColor;outline-offset:3px}.app-citation a{color:inherit;text-decoration:underline}.app-citation p{margin:.5rem 0}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  input[aria-invalid="true"]{border:2px solid #b42318}
+  @media(max-width:420px){body{padding:10px}.card{padding:16px}.controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -83,9 +86,9 @@ href='data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8"?>
 
     <div class="row" aria-label="Range">
       <label for="min">From</label>
-      <input type="number" id="min" value="1" min="-999999" />
+      <input type="number" id="min" value="1" step="1" />
       <label for="max">to</label>
-      <input type="number" id="max" value="20" min="-999999" />
+      <input type="number" id="max" value="20" step="1" />
     </div>
 
     <div class="row" aria-label="Options">
@@ -97,9 +100,9 @@ href='data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8"?>
 
     <div class="controls">
       <button class="btn" id="drawBtn">Generate</button>
-      <button class="btn secondary" id="resetBtn" title="Rebuild the pool from the current range">Reset</button>
+      <button class="btn secondary" id="resetBtn" title="Start a new round; keep history">New round</button>
       <button class="btn secondary" id="drawAllBtn" title="Draw everything left in one go">Draw all remaining</button>
-      <button class="btn warn" id="clearHistoryBtn" title="Clear the list below">Clear history</button>
+      <button class="btn warn" id="clearHistoryBtn" title="Clear the list below without changing the pool">Clear history</button>
     </div>
 
     <div id="result" aria-live="polite">?</div>
@@ -110,170 +113,76 @@ href='data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8"?>
 
     <div class="history">
       <h3>History (latest first)</h3>
+      <p class="note" id="historyCount"></p>
+      <button class="btn secondary" id="exportBtn" type="button">Export history (CSV)</button>
       <ul id="historyList"></ul>
     </div>
 
-    <p class="note">Tip: Press <strong>Enter</strong> or <strong>Space</strong> to draw.</p>
+    <p class="note" id="storageStatus" role="status"></p>
+    <p class="note">Range: up to 10,000 integers. New round restores the pool; clearing history does not.<br>Tip: Press <strong>Enter</strong> or <strong>Space</strong> to draw.</p>
   </div>
 
+<script src="randomiser-core.js"></script>
 <script>
-  // ----- State -----
-  let pool = [];          // available numbers when no-repeats is ON
-  let historyArr = [];    // latest first
-  const HISTORY_LIMIT = 100;
-
-  // ----- Elements -----
-  const elMin = document.getElementById('min');
-  const elMax = document.getElementById('max');
-  const elNoRepeats = document.getElementById('noRepeats');
-  const elResult = document.getElementById('result');
-  const elStatus = document.getElementById('statusText');
-  const elRemaining = document.getElementById('remainingText');
-  const elHistory = document.getElementById('historyList');
-
-  const btnDraw = document.getElementById('drawBtn');
-  const btnReset = document.getElementById('resetBtn');
-  const btnDrawAll = document.getElementById('drawAllBtn');
-  const btnClearHistory = document.getElementById('clearHistoryBtn');
-
-  // ----- Helpers -----
-  function parseRange() {
-    const min = Number(elMin.value);
-    const max = Number(elMax.value);
-    if (!Number.isFinite(min) || !Number.isFinite(max) || Math.floor(min) !== min || Math.floor(max) !== max) {
-      throw new Error('Please use whole numbers.');
-    }
-    if (min > max) throw new Error('Min cannot be greater than Max.');
-    return { min, max };
+  'use strict';
+  const C=RandomiserCore, key='randomiser.session.v1';
+  const $=id=>document.getElementById(id);
+  const elMin=$('min'), elMax=$('max'), elMode=$('noRepeats');
+  let state;
+  function save(){
+    try{localStorage.setItem(key,JSON.stringify(state));$('storageStatus').textContent='Session saved on this device.';}
+    catch{$('storageStatus').textContent='Local storage unavailable; session is temporary.';}
   }
-
-  function buildPool(min, max) {
-    pool = [];
-    for (let n = min; n <= max; n++) pool.push(n);
-    updateStatus();
+  function show(value){$('result').textContent=value===null?'?':String(value);}
+  function render(){
+    $('statusText').textContent='Pool: '+state.min+'–'+state.max+(state.noRepeats?' (no repeats)':'');
+    $('remainingText').textContent='Remaining: '+(state.noRepeats?state.pool.length:'∞');
+    $('drawAllBtn').disabled=!state.noRepeats;
+    const history=state.history.slice(-100).reverse(), frag=document.createDocumentFragment();
+    history.forEach((v,i)=>{const li=document.createElement('li');li.textContent='#'+(state.history.length-i)+': '+v;frag.appendChild(li);});
+    $('historyList').replaceChildren(frag);
+    $('historyCount').textContent='Showing '+history.length+' of '+state.history.length+' stored draws (up to 10,000). Export for full stored history.';
+    $('exportBtn').disabled=!state.history.length;
   }
-
-  function updateStatus() {
-    const { min, max } = parseRangeSafe();
-    elStatus.textContent = `Pool: ${min}–${max}${elNoRepeats.checked ? ' (no repeats)' : ''}`;
-    elRemaining.textContent = elNoRepeats.checked ? `Remaining: ${pool.length}` : 'Remaining: ∞';
-  }
-
-  function parseRangeSafe() {
-    try { return parseRange(); }
-    catch { return { min: Number(elMin.value) || 0, max: Number(elMax.value) || 0 }; }
-  }
-
-  function pushHistory(value) {
-    historyArr.unshift(value);
-    if (historyArr.length > HISTORY_LIMIT) historyArr.pop();
-    renderHistory();
-  }
-
-  function renderHistory() {
-    elHistory.innerHTML = '';
-    historyArr.forEach((val, i) => {
-      const li = document.createElement('li');
-      li.textContent = `#${i + 1}: ${val}`;
-      elHistory.appendChild(li);
-    });
-  }
-
-  function showResult(text) { elResult.textContent = text; if (typeof text === 'number' && elResult.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { elResult.getAnimations().forEach(a => a.cancel()); elResult.animate([{opacity:.55,transform:'scale(.98)'},{opacity:1,transform:'scale(1)'}],{duration:180,easing:'ease-out'}); } }
-
-  // ----- Actions -----
-  function resetPoolFromInputs() {
-    try {
-      const { min, max } = parseRange();
-      buildPool(min, max);
-      // If switching back to a previous range, remove already-drawn items in that range
-      if (elNoRepeats.checked) {
-        const drawnSet = new Set(historyArr.filter(n => Number.isInteger(n) && n >= min && n <= max));
-        pool = pool.filter(n => !drawnSet.has(n));
+  function sync(force=false){
+    try{
+      const {min,max}=C.parseRange(elMin.value,elMax.value);
+      if(force||min!==state.min||max!==state.max||elMode.checked!==state.noRepeats){
+        state=C.newRound(min,max,elMode.checked,state.history);show(null);render();save();
       }
-      showResult('?');
-      updateStatus();
-    } catch {
-      showResult('Invalid range');
-    }
+      elMin.removeAttribute('aria-invalid');elMax.removeAttribute('aria-invalid');
+      return true;
+    }catch(e){elMin.setAttribute('aria-invalid','true');elMax.setAttribute('aria-invalid','true');show(e.message);return false;}
   }
-
-  function generateOne() {
-    let min, max;
-    try { ({ min, max } = parseRange()); }
-    catch { showResult('Invalid range'); return; }
-
-    if (elNoRepeats.checked) {
-      // Rebuild pool if empty or if user changed the range
-      if (pool.length === 0) {
-        buildPool(min, max);
-        const drawnSet = new Set(historyArr.filter(n => Number.isInteger(n) && n >= min && n <= max));
-        pool = pool.filter(n => !drawnSet.has(n));
-      }
-      if (pool.length === 0) { showResult('Pool empty'); updateStatus(); return; }
-      const idx = Math.floor(Math.random() * pool.length);
-      const picked = pool.splice(idx, 1)[0];
-      showResult(picked);
-      pushHistory(picked);
-      updateStatus();
-    } else {
-      const picked = Math.floor(Math.random() * (max - min + 1)) + min;
-      showResult(picked);
-      pushHistory(picked);
-      updateStatus();
-    }
+  function draw(){
+    if(!sync())return;
+    const picked=C.pick(state);
+    show(picked===null?'Pool empty — start a new round':picked);
+    render();save();
   }
-
-  function drawAllRemaining() {
-    let min, max;
-    try { ({ min, max } = parseRange()); }
-    catch { showResult('Invalid range'); return; }
-
-    if (!elNoRepeats.checked) {
-      alert('Enable "No repeats" to draw all remaining.');
-      return;
-    }
-    if (pool.length === 0) {
-      buildPool(min, max);
-      const drawnSet = new Set(historyArr.filter(n => Number.isInteger(n) && n >= min && n <= max));
-      pool = pool.filter(n => !drawnSet.has(n));
-    }
-    if (pool.length === 0) { showResult('Pool empty'); updateStatus(); return; }
-
-    // Shuffle remaining (Fisher–Yates)
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
-    }
-    while (pool.length) pushHistory(pool.shift());
-    showResult('✓');
-    updateStatus();
+  function drawAll(){
+    if(!sync()||!state.noRepeats)return;
+    const out=C.drawAll(state);
+    show(out.length?out.length+' drawn':'Pool empty — start a new round');
+    render();save();
   }
-
-  function clearHistory() {
-    historyArr = [];
-    renderHistory();
-    updateStatus();
-    showResult('?');
-  }
-
-  // ----- Events -----
-  btnDraw.addEventListener('click', generateOne);
-  btnReset.addEventListener('click', resetPoolFromInputs);
-  btnDrawAll.addEventListener('click', drawAllRemaining);
-  btnClearHistory.addEventListener('click', clearHistory);
-
-  [elMin, elMax, elNoRepeats].forEach(el => {
-    el.addEventListener('change', () => { resetPoolFromInputs(); updateStatus(); });
+  $('drawBtn').addEventListener('click',draw);
+  $('resetBtn').addEventListener('click',()=>sync(true));
+  $('drawAllBtn').addEventListener('click',drawAll);
+  $('clearHistoryBtn').addEventListener('click',()=>{C.clearHistory(state);render();save();});
+  $('exportBtn').addEventListener('click',()=>{
+    const csv='draw,number\n'+state.history.map((v,i)=>(i+1)+','+v).join('\n')+'\n';
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='randomiser-history.csv';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
-
-  // Keyboard shortcuts
-  [elMin, elMax].forEach(el => el.addEventListener('keyup', e => { if (e.key === 'Enter') generateOne(); }));
-  document.addEventListener('keyup', e => { if (e.key === ' ' && e.target === document.body) generateOne(); });
-
-  // ----- Init -----
-  resetPoolFromInputs();
-  updateStatus();
+  [elMin,elMax,elMode].forEach(el=>el.addEventListener('change',()=>sync()));
+  [elMin,elMax].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();draw();}}));
+  document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target===document.body&&!e.repeat){e.preventDefault();draw();}});
+  try{state=C.restore(localStorage.getItem(key));}catch{}
+  if(!state)state=C.newRound(1,20,true);
+  elMin.value=state.min;elMax.value=state.max;elMode.checked=state.noRepeats;
+  show(state.last);render();save();
 </script>
 <details class="app-citation"><summary>About &amp; Citation</summary>
   <p>Ioannis K. Tzortzakakis · Version 1.0.2</p>
