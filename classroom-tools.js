@@ -2,7 +2,7 @@
 'use strict';
 (function(){
   const dialog=$('projector');
-  let timer=C.createTimer(300),soundContext=null,soundFailed=false,notified=false,view='numbers',projectMessage='',timerInvalid=false;
+  let timer=C.createTimer(300),soundContext=null,soundFailed=false,notified=false,view='numbers',projectMessage='',timerInvalid=false,tick=null;
   const now=()=>performance.now();
   function armSound(){
     if(!$('timerSound').checked)return;
@@ -23,6 +23,7 @@
     }catch{soundFailed=true;}
   }
   function refreshTimer(){
+    if(tick!==null){clearTimeout(tick);tick=null;}
     let reading=C.timerReading(timer,now());
     if(reading.finished&&!notified){notified=true;C.timerPause(timer,now());beep();}
     const status=reading.finished?'timerFinished':reading.running?'timerRunning':timer.elapsed?'timerPaused':'timerReady';
@@ -35,12 +36,13 @@
     for(const id of ['timerStatus','projectTimerStatus'])if($(id).textContent!==message)$(id).textContent=message;
     for(const id of ['timerStart','projectStart']){
       $(id).disabled=timerInvalid||reading.running||reading.finished;
-      $(id).textContent=t(timer.elapsed&&!reading.finished?'resume':'start');
+      const label=t(timer.elapsed&&!reading.finished?'resume':'start');if($(id).textContent!==label)$(id).textContent=label;
     }
     for(const id of ['timerPause','projectPause'])$(id).disabled=!reading.running;
     $('timerMode').disabled=reading.running;
     $('timerMinutes').disabled=reading.running||timer.mode==='up';
     $('presets').querySelectorAll('button').forEach(b=>b.disabled=reading.running||timer.mode==='up');
+    if(reading.running)tick=setTimeout(refreshTimer,250);
   }
   function configure(){
     const mode=$('timerMode').value,minutes=Number($('timerMinutes').value);
@@ -120,6 +122,5 @@
   $('projectMakeGroups').addEventListener('click',()=>{$('groupsBtn').click();refreshProject();});
   $('language').addEventListener('change',()=>{refreshProject();refreshTimer();});
   document.addEventListener('visibilitychange',refreshTimer);
-  setInterval(refreshTimer,200);
   refreshTimer();
 })();
