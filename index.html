@@ -24,171 +24,80 @@ href='data:image/svg+xml;utf8,<?xml version="1.0" encoding="UTF-8"?>
 </svg>'/>
 
 <style>
-  :root { --gap: 12px; --green:#23723a; --bg:#f4f6f9; }
-  * { box-sizing: border-box; }
-  body {
-    font-family: "Segoe UI", system-ui, Arial, sans-serif;
-    background: var(--bg);
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 20px;
-  }
-  .card {
-    background: #fff;
-    width: min(100%, 440px);
-    max-width: 100%;
-    padding: 26px;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.08);
-  }
-  h1 { margin: 0 0 8px; font-size: 22px; color:#222; }
-  .sub { margin: 0 0 16px; color:#666; font-size: 13px; }
-  .row { display: flex; align-items: center; gap: var(--gap); flex-wrap: wrap; }
-  .row + .row { margin-top: var(--gap); }
-  label { font-size: 14px; color:#333; }
-  input[type="number"] {
-    width: 100px; padding: 8px 10px; border: 1px solid #d0d5dd;
-    border-radius: 8px; font-size: 16px; text-align: center;
-  }
-  .btn {
-    appearance: none; border: 0; border-radius: 10px; padding: 10px 16px; font-size: 16px;
-    background: var(--green); color: #fff; cursor: pointer; transition: transform .02s ease, opacity .2s;
-  }
-  .btn:active { transform: translateY(1px); }
-  .btn.secondary { background: #6b7280; }
-  .btn.warn { background: #b42318; }
-  .controls { display:grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: var(--gap); }
-  #result {
-    font-size: 64px; font-weight: 800; text-align: center; color:#111; margin: 14px 0 6px;
-  }
-  .meta { font-size: 13px; color:#555; display:flex; justify-content: space-between; }
-  .history { margin-top: 18px; border-top: 1px solid #eee; padding-top: 12px; }
-  .history h3 { margin: 0 0 8px; font-size: 14px; color:#444; }
-  ul { list-style: none; padding:0; margin:0; max-height: 180px; overflow:auto; }
-  li { background:#f1f5f9; margin-bottom:6px; border-radius:8px; padding:8px 10px; font-size:15px; }
-  .note { font-size: 12px; color:#666; margin-top: 12px; text-align:center; }
-
-  #result{font-variant-numeric:tabular-nums;letter-spacing:-.035em;font-size:clamp(28px,10vw,64px);overflow-wrap:anywhere;line-height:1.15;background:#f2f8f3;border:1px solid #d5e8d9;border-radius:14px;padding:14px 8px;min-height:84px;display:grid;place-items:center}
-  .history{line-height:1.6}
-  button:focus-visible,input:focus-visible{outline:3px solid #227537;outline-offset:3px}
-.app-citation{box-sizing:border-box;width:min(100% - 2rem,70ch);margin:1rem auto;padding:.75rem 1rem;border:1px solid currentColor;border-radius:.65rem;text-align:start;overflow-wrap:anywhere;line-height:1.55}.app-citation summary{cursor:pointer;font-weight:650}.app-citation :focus-visible{outline:2px solid currentColor;outline-offset:3px}.app-citation a{color:inherit;text-decoration:underline}.app-citation p{margin:.5rem 0}
-  .btn:disabled{opacity:.55;cursor:not-allowed}
-  input[aria-invalid="true"]{border:2px solid #b42318}
-  @media(max-width:420px){body{padding:10px}.card{padding:16px}.controls{grid-template-columns:1fr}}
+:root{color-scheme:light;--ink:#172b26;--muted:#4e625b;--green:#176344;--bg:#edf3f0;--line:#cbd9d1;--surface:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:980px;margin:auto;padding:clamp(12px,4vw,36px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0}h2{font-size:20px;margin:0 0 12px}p{margin:8px 0}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}.sub,.note{color:var(--muted);font-size:14px}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px);min-width:0}.stack{display:grid;gap:16px;min-width:0}.range,.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{display:block;font-weight:600}input[type=number]{display:block;width:100%;margin-top:5px;border:1px solid #879e91;border-radius:8px;padding:10px;font:inherit;color:inherit;background:#fff;min-height:44px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);flex:none}.check{display:flex;align-items:center;gap:8px;margin:14px 0}button,select{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);padding:10px 14px;background:#fff;color:var(--ink);cursor:pointer;font-weight:600;overflow-wrap:anywhere}button.primary{background:var(--green);border-color:var(--green);color:white}button.danger{color:#a32219}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #176344;outline-offset:3px}input[aria-invalid=true]{border:2px solid #a32219}.result{margin:16px 0 10px;background:#e6f4eb;border:1px solid #b5d5c1;border-radius:16px;text-align:center;padding:18px 10px}.result-label{font-size:13px;font-weight:700;color:var(--green)}#result{font-weight:800;font-size:clamp(34px,10vw,76px);line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-height:1.2em}#result.message{font-size:clamp(18px,4vw,28px)}.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px}.history-list{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;max-height:250px;overflow:auto}.history-list li{background:#edf3f0;border-radius:7px;padding:6px 10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.history-list small{color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:8px;margin-top:12px}.group{border:1px solid var(--line);border-radius:10px;padding:10px;overflow-wrap:anywhere}.group h3{font-size:14px;margin:0 0 4px;color:var(--green)}.group p{margin:0;font-variant-numeric:tabular-nums}.app-citation{margin-top:16px;font-size:14px;overflow-wrap:anywhere}.app-citation summary{cursor:pointer;font-weight:650}a{color:var(--green)}#groupStatus{color:var(--muted)}[hidden]{display:none!important}@media(max-width:720px){.layout{grid-template-columns:1fr}}@media(max-width:350px){.controls,.range{grid-template-columns:1fr}}@media print{body{background:white}main{max-width:none;padding:0}button,select,.note,.app-citation{display:none!important}.layout{display:block}.panel{break-inside:avoid;border:0}.history-list{max-height:none;overflow:visible}}
 </style>
 </head>
 <body>
-  <div class="card">
-    <h1>🎲 Number Randomiser</h1>
-    <p class="sub"> Great for classroom draws, quizzes, oral exams.</p>
-
-    <div class="row" aria-label="Range">
-      <label for="min">From</label>
-      <input type="number" id="min" value="1" step="1" />
-      <label for="max">to</label>
-      <input type="number" id="max" value="20" step="1" />
-    </div>
-
-    <div class="row" aria-label="Options">
-      <label>
-        <input type="checkbox" id="noRepeats" checked />
-        No repeats (draw without replacement)
-      </label>
-    </div>
-
-    <div class="controls">
-      <button class="btn" id="drawBtn">Generate</button>
-      <button class="btn secondary" id="resetBtn" title="Start a new round; keep history">New round</button>
-      <button class="btn secondary" id="drawAllBtn" title="Draw everything left in one go">Draw all remaining</button>
-      <button class="btn warn" id="clearHistoryBtn" title="Clear the list below without changing the pool">Clear history</button>
-    </div>
-
-    <div id="result" aria-live="polite">?</div>
-    <div class="meta">
-      <span id="statusText">Pool: 1–20 (no repeats)</span>
-      <span id="remainingText">Remaining: 20</span>
-    </div>
-
-    <div class="history">
-      <h3>History (latest first)</h3>
-      <p class="note" id="historyCount"></p>
-      <button class="btn secondary" id="exportBtn" type="button">Export history (CSV)</button>
-      <ul id="historyList"></ul>
-    </div>
-
-    <p class="note" id="storageStatus" role="status"></p>
-    <p class="note">Range: up to 10,000 integers. New round restores the pool; clearing history does not.<br>Tip: Press <strong>Enter</strong> or <strong>Space</strong> to draw.</p>
-  </div>
-
+<main>
+<header>
+<div><div class="eyebrow">Classroom Edition · v1.1.0 preview</div><h1>Randomiser</h1><p class="sub" data-t="subtitle">Random numbers and balanced groups for the classroom.</p></div>
+<div><label for="language" data-t="language">Language</label><select id="language"><option value="el">Ελληνικά</option><option value="en">English</option></select></div>
+</header>
+<div class="layout">
+<section class="panel" aria-labelledby="drawTitle">
+<h2 id="drawTitle" data-t="drawTitle">Number draw</h2>
+<div class="range"><label><span data-t="from">From</span><input id="min" type="number" step="1" value="1"></label><label><span data-t="to">To</span><input id="max" type="number" step="1" value="20"></label></div>
+<label class="check"><input type="checkbox" id="noRepeats" checked><span data-t="noRepeats">Without replacement (no repeats)</span></label>
+<p class="note" data-t="rangeHint">Up to 10,000 integers. Changing limits or mode starts a new round.</p>
+<div class="result"><div class="result-label" data-t="resultLabel">DRAW RESULT</div><div id="result" aria-live="polite" aria-atomic="true">—</div></div>
+<div class="meta"><span id="statusText"></span><span id="remainingText"></span></div>
+<div class="controls" style="margin-top:14px"><button type="button" class="primary" id="drawBtn" data-t="draw">Draw</button><button type="button" id="resetBtn" data-t="reset">New round</button><button type="button" id="drawAllBtn" data-t="drawAll">Draw all remaining</button></div>
+<p class="note" data-t="resetHint">A new round restores the pool and keeps the history.</p>
+<p class="note" id="storageStatus" role="status"></p>
+<p class="note" data-t="shortcut">Enter or Space draws when focus is on the page body. Enter also works in the range fields.</p>
+</section>
+<div class="stack">
+<section class="panel" aria-labelledby="historyTitle"><h2 id="historyTitle" data-t="history">Draw history</h2><p class="note" id="historyCount"></p><ol class="history-list" id="historyList"></ol><div class="actions"><button type="button" id="exportBtn" data-t="export">Export CSV</button><button type="button" id="clearHistoryBtn" class="danger" data-t="clear">Clear history</button></div><p class="note" data-t="clearHint">Clearing history does not restore the pool.</p></section>
+<section class="panel" aria-labelledby="groupsTitle"><h2 id="groupsTitle" data-t="groupsTitle">Random groups</h2><p class="note" data-t="groupsHint">Uses the full numeric range above, independently of the draw. Up to 1,000 numbers and 100 groups; group sizes differ by at most one.</p><label><span data-t="groupCount">Number of groups</span><input type="number" id="groupCount" step="1" min="1" max="100" value="4"></label><div class="actions" style="margin-top:12px"><button type="button" class="primary" id="groupsBtn" data-t="makeGroups">Create groups</button><button type="button" id="groupExport" data-t="export" disabled>Export CSV</button></div><p id="groupStatus" role="status"></p><div id="groups" class="groups"></div></section>
+</div></div>
+<details class="panel app-citation"><summary data-t="about">About &amp; citation</summary><p>Ioannis K. Tzortzakakis · <span data-t="preview">Development preview v1.1.0</span></p><p data-t="privacy">Only numbers are used. Draw history is saved locally when available. No accounts, name lists or analytics.</p><p data-t="citationNote">Cite the specific published or archived release, not this development preview.</p><p><a href="https://github.com/itzortzak/randomiser/releases" data-t="releases">Release archive</a> · <a href="https://doi.org/10.5281/zenodo.18974863" data-t="archive">Earlier archived release</a> · <a href="https://github.com/itzortzak/randomiser/blob/main/LICENSE">MIT licence</a></p></details>
+</main>
 <script src="randomiser-core.js"></script>
 <script>
-  'use strict';
-  const C=RandomiserCore, key='randomiser.session.v1';
-  const $=id=>document.getElementById(id);
-  const elMin=$('min'), elMax=$('max'), elMode=$('noRepeats');
-  let state;
-  function save(){
-    try{localStorage.setItem(key,JSON.stringify(state));$('storageStatus').textContent='Session saved on this device.';}
-    catch{$('storageStatus').textContent='Local storage unavailable; session is temporary.';}
-  }
-  function show(value){$('result').textContent=value===null?'?':String(value);}
-  function render(){
-    $('statusText').textContent='Pool: '+state.min+'–'+state.max+(state.noRepeats?' (no repeats)':'');
-    $('remainingText').textContent='Remaining: '+(state.noRepeats?state.pool.length:'∞');
-    $('drawAllBtn').disabled=!state.noRepeats;
-    const history=state.history.slice(-100).reverse(), frag=document.createDocumentFragment();
-    history.forEach((v,i)=>{const li=document.createElement('li');li.textContent='#'+(state.history.length-i)+': '+v;frag.appendChild(li);});
-    $('historyList').replaceChildren(frag);
-    $('historyCount').textContent='Showing '+history.length+' of '+state.history.length+' stored draws (up to 10,000). Export for full stored history.';
-    $('exportBtn').disabled=!state.history.length;
-  }
-  function sync(force=false){
-    try{
-      const {min,max}=C.parseRange(elMin.value,elMax.value);
-      if(force||min!==state.min||max!==state.max||elMode.checked!==state.noRepeats){
-        state=C.newRound(min,max,elMode.checked,state.history);show(null);render();save();
-      }
-      elMin.removeAttribute('aria-invalid');elMax.removeAttribute('aria-invalid');
-      return true;
-    }catch(e){elMin.setAttribute('aria-invalid','true');elMax.setAttribute('aria-invalid','true');show(e.message);return false;}
-  }
-  function draw(){
-    if(!sync())return;
-    const picked=C.pick(state);
-    show(picked===null?'Pool empty — start a new round':picked);
-    render();save();
-  }
-  function drawAll(){
-    if(!sync()||!state.noRepeats)return;
-    const out=C.drawAll(state);
-    show(out.length?out.length+' drawn':'Pool empty — start a new round');
-    render();save();
-  }
-  $('drawBtn').addEventListener('click',draw);
-  $('resetBtn').addEventListener('click',()=>sync(true));
-  $('drawAllBtn').addEventListener('click',drawAll);
-  $('clearHistoryBtn').addEventListener('click',()=>{C.clearHistory(state);render();save();});
-  $('exportBtn').addEventListener('click',()=>{
-    const csv='draw,number\n'+state.history.map((v,i)=>(i+1)+','+v).join('\n')+'\n';
-    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-    const a=document.createElement('a');a.href=url;a.download='randomiser-history.csv';document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  });
-  [elMin,elMax,elMode].forEach(el=>el.addEventListener('change',()=>sync()));
-  [elMin,elMax].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();draw();}}));
-  document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target===document.body&&!e.repeat){e.preventDefault();draw();}});
-  try{state=C.restore(localStorage.getItem(key));}catch{}
-  if(!state)state=C.newRound(1,20,true);
-  elMin.value=state.min;elMax.value=state.max;elMode.checked=state.noRepeats;
-  show(state.last);render();save();
+'use strict';
+const C=RandomiserCore, key='randomiser.session.v1', langKey='randomiser.lang.v1';
+const $=id=>document.getElementById(id);
+const elMin=$('min'),elMax=$('max'),elMode=$('noRepeats');
+const dictionaries={
+en:{subtitle:'Random numbers and balanced groups for the classroom.',language:'Language',drawTitle:'Number draw',from:'From',to:'To',noRepeats:'Without replacement (no repeats)',rangeHint:'Up to 10,000 integers. Changing limits or mode starts a new round.',resultLabel:'DRAW RESULT',draw:'Draw',reset:'New round',drawAll:'Draw all remaining',resetHint:'A new round restores the pool and keeps the history.',shortcut:'Enter or Space draws when focus is on the page body. Enter also works in the range fields.',history:'Draw history',export:'Export CSV',clear:'Clear history',clearHint:'Clearing history does not restore the pool.',groupsTitle:'Random groups',groupsHint:'Uses the full numeric range above, independently of the draw. Up to 1,000 numbers and 100 groups; group sizes differ by at most one.',groupCount:'Number of groups',makeGroups:'Create groups',about:'About & citation',preview:'Development preview v1.1.0',privacy:'Only numbers are used. Draw history is saved locally when available. No accounts, name lists or analytics.',citationNote:'Cite the specific published or archived release, not this development preview.',releases:'Release archive',archive:'Earlier archived release',saved:'Session saved on this device.',temporary:'Local storage unavailable; session is temporary.',pool:'Pool',unique:'no repeats',remaining:'Remaining',showing:'Showing',of:'of',stored:'stored draws (latest first; up to 10,000).',empty:'Pool empty — start a new round',drawn:'drawn',group:'Group',created:'Groups created',invalid:'Enter valid numbers.', 'Enter both limits.':'Enter both limits.','Use safe whole numbers.':'Use safe whole numbers.','From must not exceed To.':'From must not exceed To.','Choose at most 10,000 numbers.':'Choose at most 10,000 numbers.','Groups support up to 1,000 numbers.':'Groups support up to 1,000 numbers.','Choose a valid number of groups (1–100, no more than participants).':'Choose a valid number of groups (1–100, no more than participants).'},
+el:{subtitle:'Κλήρωση αριθμών και ισομεγέθεις ομάδες για τη σχολική τάξη.',language:'Γλώσσα',drawTitle:'Κλήρωση αριθμών',from:'Από',to:'Έως',noRepeats:'Χωρίς επαναλήψεις (χωρίς επανατοποθέτηση)',rangeHint:'Έως 10.000 ακέραιοι. Η αλλαγή ορίων ή τρόπου κλήρωσης ξεκινά νέο γύρο.',resultLabel:'ΑΠΟΤΕΛΕΣΜΑ ΚΛΗΡΩΣΗΣ',draw:'Κλήρωση',reset:'Νέος γύρος',drawAll:'Κλήρωση όλων των υπολοίπων',resetHint:'Ο νέος γύρος επαναφέρει τους διαθέσιμους αριθμούς και διατηρεί το ιστορικό.',shortcut:'Πατήστε Enter ή Space όταν η εστίαση βρίσκεται στο σώμα της σελίδας. Το Enter λειτουργεί επίσης στα αριθμητικά πεδία.',history:'Ιστορικό κληρώσεων',export:'Εξαγωγή CSV',clear:'Διαγραφή ιστορικού',clearHint:'Η διαγραφή ιστορικού δεν επαναφέρει τους κληρωμένους αριθμούς.',groupsTitle:'Τυχαίες ομάδες',groupsHint:'Χρησιμοποιεί ολόκληρο το αριθμητικό εύρος, ανεξάρτητα από την κλήρωση. Έως 1.000 αριθμοί και 100 ομάδες· τα μεγέθη τους διαφέρουν το πολύ κατά ένα.',groupCount:'Αριθμός ομάδων',makeGroups:'Δημιουργία ομάδων',about:'Πληροφορίες και παραπομπή',preview:'Δοκιμαστική έκδοση ανάπτυξης v1.1.0',privacy:'Χρησιμοποιούνται μόνο αριθμοί. Το ιστορικό αποθηκεύεται τοπικά όταν είναι εφικτό. Χωρίς λογαριασμούς, καταλόγους ονομάτων ή εργαλεία ανάλυσης χρήσης.',citationNote:'Παραπέμψτε στη συγκεκριμένη δημοσιευμένη ή αρχειοθετημένη έκδοση και όχι στη δοκιμαστική έκδοση ανάπτυξης.',releases:'Αρχείο εκδόσεων',archive:'Παλαιότερη αρχειοθετημένη έκδοση',saved:'Η συνεδρία αποθηκεύτηκε σε αυτή τη συσκευή.',temporary:'Η τοπική αποθήκευση δεν είναι διαθέσιμη. Η συνεδρία είναι προσωρινή.',pool:'Εύρος',unique:'χωρίς επαναλήψεις',remaining:'Απομένουν',showing:'Εμφανίζονται',of:'από',stored:'αποθηκευμένες κληρώσεις (νεότερες πρώτα· έως 10.000).',empty:'Εξαντλήθηκαν οι αριθμοί — ξεκινήστε νέο γύρο',drawn:'αριθμοί κληρώθηκαν',group:'Ομάδα',created:'Δημιουργήθηκαν ομάδες',invalid:'Εισαγάγετε έγκυρους αριθμούς.', 'Enter both limits.':'Συμπληρώστε και τα δύο όρια.','Use safe whole numbers.':'Χρησιμοποιήστε ακέραιους εντός του ασφαλούς αριθμητικού εύρους.','From must not exceed To.':'Το αρχικό όριο δεν μπορεί να υπερβαίνει το τελικό.','Choose at most 10,000 numbers.':'Επιλέξτε έως 10.000 αριθμούς.','Groups support up to 1,000 numbers.':'Ο σχηματισμός ομάδων υποστηρίζει έως 1.000 αριθμούς.','Choose a valid number of groups (1–100, no more than participants).':'Επιλέξτε 1–100 ομάδες, όχι περισσότερες από τους διαθέσιμους αριθμούς.'}};
+let lang=navigator.language.toLowerCase().startsWith('el')?'el':'en',state,storageOK=false,result={kind:'value',value:null},groups=[],groupMessage='';
+try{const saved=localStorage.getItem(langKey);if(saved==='el'||saved==='en')lang=saved;state=C.restore(localStorage.getItem(key));}catch{}
+if(!state)state=C.newRound(1,20,true);
+const t=k=>dictionaries[lang][k]??dictionaries[lang].invalid;
+function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;}catch{storageOK=false;}renderStorage();}
+function renderStorage(){$('storageStatus').textContent=t(storageOK?'saved':'temporary');}
+function show(kind,value){result={kind,value};renderResult();}
+function renderResult(){let v=result.kind==='value'?(result.value===null?'—':String(result.value)):result.kind==='bulk'?result.value+' '+t('drawn'):t(result.value);$('result').textContent=v;$('result').classList.toggle('message',result.kind!=='value');}
+function render(){
+ $('statusText').textContent=t('pool')+': '+state.min+'–'+state.max+(state.noRepeats?' ('+t('unique')+')':'');
+ $('remainingText').textContent=t('remaining')+': '+(state.noRepeats?state.pool.length:'∞');
+ $('drawAllBtn').disabled=!state.noRepeats;
+ const latest=state.history.slice(-100).reverse(),frag=document.createDocumentFragment();
+ latest.forEach((v,i)=>{const li=document.createElement('li'),small=document.createElement('small');small.textContent='#'+(state.history.length-i)+' ';li.append(small,document.createTextNode(String(v)));frag.appendChild(li);});
+ $('historyList').replaceChildren(frag);
+ $('historyCount').textContent=t('showing')+' '+latest.length+' '+t('of')+' '+state.history.length+' '+t('stored');$('exportBtn').disabled=!state.history.length;
+}
+function renderGroups(){const frag=document.createDocumentFragment();groups.forEach((values,i)=>{const section=document.createElement('section'),h=document.createElement('h3'),p=document.createElement('p');section.className='group';h.textContent=t('group')+' '+(i+1)+' ('+values.length+')';p.textContent=values.join(', ');section.append(h,p);frag.append(section);});$('groups').replaceChildren(frag);$('groupExport').disabled=!groups.length;$('groupStatus').textContent=groupMessage?t(groupMessage)+(groupMessage==='created'?': '+groups.length:''):'';}
+function setLanguage(){document.documentElement.lang=lang;document.title=lang==='el'?'Randomiser – Κλήρωση αριθμών':'Randomiser – Number draw';$('language').value=lang;document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t);});render();renderResult();renderStorage();renderGroups();}
+function sync(force=false){try{const {min,max}=C.parseRange(elMin.value,elMax.value);if(force||min!==state.min||max!==state.max||elMode.checked!==state.noRepeats){if(min!==state.min||max!==state.max){groups=[];groupMessage='';renderGroups();}state=C.newRound(min,max,elMode.checked,state.history);show('value',null);render();save();}elMin.removeAttribute('aria-invalid');elMax.removeAttribute('aria-invalid');return true;}catch(e){elMin.setAttribute('aria-invalid','true');elMax.setAttribute('aria-invalid','true');show('message',e.message);return false;}}
+function draw(){if(!sync())return;const picked=C.pick(state);picked===null?show('message','empty'):show('value',picked);render();save();}
+function drawAll(){if(!sync()||!state.noRepeats)return;const out=C.drawAll(state);out.length?show('bulk',out.length):show('message','empty');render();save();}
+function download(name,csv){const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('drawBtn').addEventListener('click',draw);
+$('resetBtn').addEventListener('click',()=>sync(true));
+$('drawAllBtn').addEventListener('click',drawAll);
+$('clearHistoryBtn').addEventListener('click',()=>{C.clearHistory(state);render();save();});
+$('exportBtn').addEventListener('click',()=>download('randomiser-history.csv','draw,number\n'+state.history.map((v,i)=>(i+1)+','+v).join('\n')+'\n'));
+$('groupsBtn').addEventListener('click',()=>{try{const {min,max}=C.parseRange(elMin.value,elMax.value);groups=C.makeGroups(min,max,Number($('groupCount').value));groupMessage='created';$('groupCount').removeAttribute('aria-invalid');}catch(e){groups=[];groupMessage=e.message;$('groupCount').setAttribute('aria-invalid','true');}renderGroups();});
+$('groupCount').addEventListener('change',()=>{groups=[];groupMessage='';$('groupCount').removeAttribute('aria-invalid');renderGroups();});
+$('groupExport').addEventListener('click',()=>download('randomiser-groups.csv','group,number\n'+groups.flatMap((g,i)=>g.map(v=>(i+1)+','+v)).join('\n')+'\n'));
+$('language').addEventListener('change',()=>{lang=$('language').value;try{localStorage.setItem(langKey,lang);}catch{}setLanguage();});
+[elMin,elMax,elMode].forEach(el=>el.addEventListener('change',()=>sync()));
+[elMin,elMax].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();draw();}}));
+document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target===document.body&&!e.repeat){e.preventDefault();draw();}});
+elMin.value=state.min;elMax.value=state.max;elMode.checked=state.noRepeats;result={kind:'value',value:state.last};setLanguage();save();
 </script>
-<details class="app-citation"><summary>About &amp; Citation</summary>
-  <p>Ioannis K. Tzortzakakis · Version 1.0.2</p>
-  <p>Draw integers from a configurable range and demonstrate sampling with or without replacement.</p>
-  <p>Tzortzakakis, I. K. (2026). <cite>Randomiser</cite> (Version 1.0.2) [Software].</p>
-  <p><a href="https://github.com/itzortzak/randomiser/releases">Release archive</a> · <a href="https://doi.org/10.5281/zenodo.18974863">Earlier archived release</a> · <a href="https://github.com/itzortzak/randomiser/blob/main/LICENSE">Repository documentation and MIT licence.</a></p>
-</details>
 </body>
 </html>
