@@ -1,0 +1,45 @@
+name: Publish Randomiser release
+on:
+  push:
+    branches: [main]
+    paths:
+      - CITATION.cff
+      - package.json
+      - .github/workflows/release.yml
+permissions:
+  contents: read
+concurrency:
+  group: randomiser-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund --no-package-lock
+      - run: npm test
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:browser
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish verified v1.1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(node -p "require('./package.json').version")" = "1.1.0"
+          grep -Fx 'version: "1.1.0"' CITATION.cff
+          if gh release view v1.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; no mutation performed."
+            exit 0
+          fi
+          gh release create v1.1.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Randomiser v1.1.0 — Classroom Edition" --notes-file CHANGELOG.md
