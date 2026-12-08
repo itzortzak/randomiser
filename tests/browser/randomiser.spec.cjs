@@ -1,5 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const fs=require('node:fs/promises');
+const {createServer}=require('./server.cjs');
+const {once}=require('node:events');
 const axePath=require.resolve('axe-core/axe.min.js');
 let errors;
 test.beforeEach(async({page})=>{
@@ -82,16 +84,33 @@ test('presentation switches views and restores focus',async({page})=>{
   await page.locator('#projectPause').click();await page.locator('#projectClose').click();
   await expect(page.locator('#projector')).not.toBeVisible();await expect(page.locator('#projectBtn')).toBeFocused();
 });
-test('offline reload retains application and draw session',async({page,context})=>{
-  await expect(page.locator('#pwaStatus')).toContainText('Offline files are ready',{timeout:20000});
-  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller),{timeout:15000}).toBe(true);
-  await setRange(page,1,8);await page.locator('#drawBtn').click();
-  await context.setOffline(true);
+test('offline reload retains application and draw session',async({page,context,browserName})=>{
+  // WebKit's setOffline can reject navigation before service-worker interception.
+  // Use an independently stopped HTTP origin instead; no requests can reach it.
+  let server=null,origin=null;
+  const stop=async()=>{
+    if(!server||!server.listening)return;
+    const closed=new Promise((resolve,reject)=>server.close(e=>e?reject(e):resolve()));
+    server.closeAllConnections();await closed;
+  };
+  if(browserName==='webkit'){
+    server=createServer();server.listen(0,'127.0.0.1');await once(server,'listening');
+    origin='http://127.0.0.1:'+server.address().port+'/randomiser/';
+  }
   try{
-    await page.reload({waitUntil:'domcontentloaded'});await expect(page.locator('#remainingText')).toHaveText('Remaining: 7');
+    if(origin)await page.goto(origin);
+    await expect(page.locator('#pwaStatus')).toContainText('Offline files are ready',{timeout:20000});
+    await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller),{timeout:15000}).toBe(true);
+    await setRange(page,1,8);await page.locator('#drawBtn').click();
+    if(origin){
+      await stop();
+      await expect(fetch(origin,{signal:AbortSignal.timeout(3000)})).rejects.toThrow();
+    }else await context.setOffline(true);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await expect(page.locator('#remainingText')).toHaveText('Remaining: 7');
     await page.locator('#drawBtn').click();await expect(page.locator('#remainingText')).toHaveText('Remaining: 6');
     await page.locator('#groupsBtn').click();await expect(page.locator('#groups .group')).toHaveCount(4);
-  }finally{await context.setOffline(false);}
+  }finally{if(origin)await stop();else await context.setOffline(false);}
 });
 test('responsive layout and automated accessibility checks in both languages',async({page})=>{
   for(const lang of ['en','el']){
