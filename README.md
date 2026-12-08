@@ -38,6 +38,12 @@ Open the app over HTTPS at least once with a working internet connection and wai
 
 Includes labeled form controls, visible keyboard focus, a skip link, minimum button heights, keyboard-scrollable history, localized status messages, reduced-motion and forced-colors styles, and timer polling only while running. These changes target accessibility; they are not a certification of WCAG 2.2 AA conformance. Manual assistive-technology and browser tests remain necessary.
 
+## Browser and accessibility validation
+
+Run `npm install --no-audit --no-fund --no-package-lock`, then `npx playwright install --with-deps chromium firefox webkit` and `npm run test:browser`. The suite covers Chromium, Firefox, WebKit and two emulated mobile profiles (Pixel 7 and iPhone 13). It uses a local test server under /randomiser/ to exercise the GitHub Pages subpath, downloads, language persistence, offline reload, timer, groups, presentation and axe-core checks in Greek and English. GitHub Actions uploads the browser report and failure traces.
+
+Automated tests do not establish native installation, device compatibility or full WCAG 2.2 AA conformance. See [manual validation checklist](docs/manual-validation.md) for physical-device and assistive-technology checks.
+
 ## Planned v1.1.0
 
 - Explicit round lifecycle, bounded safe integer ranges and persistent session.
@@ -46,7 +52,7 @@ Includes labeled form controls, visible keyboard focus, a skip link, minimum but
 - Bilingual Greek/English UI and balanced number-only groups.
 - Classroom presentation view, countdown and stopwatch with optional sound.
 - Offline shell and installation support, accessibility improvements and offline unit tests.
-- Further planned: real browser and assistive-technology validation. Class lists are explicitly out of scope.
+- Browser test suite and accessibility audit tooling; real-device and assistive-technology checks remain necessary. Class lists are explicitly out of scope.
 
 ## Citation and licence
 
