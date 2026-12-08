@@ -7,7 +7,7 @@ A lightweight classroom tool for drawing integers with or without replacement.
 
 1. Enter two whole-number limits (inclusive; at most 10,000 integers).
 2. Select **No repeats** for sampling without replacement, or deselect it for independent draws.
-3. Select **Generate** to draw a number, or **Draw all remaining** for a random ordering of the remaining pool.
+3. Select **Draw** to draw a number, or **Draw all remaining** for a random ordering of the remaining pool.
 4. **New round** restores the pool and keeps the history. Changing limits or sampling mode also starts a new round.
 5. **Clear history** clears the recorded draws without restoring the pool.
 6. **Export history (CSV)** downloads up to the latest 10,000 recorded draws; the screen shows the latest 100.
@@ -36,7 +36,7 @@ Open the app over HTTPS at least once with a working internet connection and wai
 
 ## Accessibility and performance
 
-Includes labeled form controls, visible keyboard focus, a skip link, minimum button heights, keyboard-scrollable history, localized status messages, reduced-motion and forced-colors styles, and timer polling only while running. These changes target accessibility; they are not a certification of WCAG 2.2 AA conformance. Manual assistive-technology and browser tests remain necessary.
+Includes labeled form controls, visible keyboard focus, a skip link, minimum button heights, keyboard-scrollable history, localized status messages, reduced-motion and forced-colors styles, and timer polling only while running. These changes target accessibility; they are not a certification of WCAG 2.2 AA conformance. Manual assistive-technology and physical-device tests remain necessary.
 
 ## Browser and accessibility validation
 
@@ -44,7 +44,7 @@ Run `npm install --no-audit --no-fund --no-package-lock`, then `npx playwright i
 
 Automated tests do not establish native installation, device compatibility or full WCAG 2.2 AA conformance. See [manual validation checklist](docs/manual-validation.md) for physical-device and assistive-technology checks.
 
-## Planned v1.1.0
+## Version 1.1.0
 
 - Explicit round lifecycle, bounded safe integer ranges and persistent session.
 - Independent draw history and CSV export.
@@ -56,4 +56,4 @@ Automated tests do not establish native installation, device compatibility or fu
 
 ## Citation and licence
 
-See [CITATION.cff](CITATION.cff), [releases](https://github.com/itzortzak/randomiser/releases) and [MIT licence](LICENSE). The earlier archived release has DOI [10.5281/zenodo.18974863](https://doi.org/10.5281/zenodo.18974863).
+See [CITATION.cff](CITATION.cff), [releases](https://github.com/itzortzak/randomiser/releases) and [MIT licence](LICENSE). The earlier archived release (not v1.1.0) has DOI [10.5281/zenodo.18974863](https://doi.org/10.5281/zenodo.18974863).

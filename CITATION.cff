@@ -1,14 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the specific archived release."
 type: software
-version: "1.0.2"
+version: "1.1.0"
 license: MIT
 title: "Randomiser"
 authors:
   - family-names: "Tzortzakakis"
     given-names: "Ioannis"
-abstract: "Web-based randomiser application."
+abstract: "A bilingual, installable classroom tool for integer draws, balanced numeric groups, activity timing and presentation, with offline support."
 repository-code: "https://github.com/itzortzak/randomiser"
+url: "https://itzortzak.github.io/randomiser/"
 keywords:
+  - "classroom tools"
+  - "progressive web app"
   - "randomisation"
   - "web application"

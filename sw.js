@@ -1,6 +1,6 @@
 /* Scope-isolated, versioned offline shell. Change VERSION whenever shell files change. */
 'use strict';
-const VERSION='v1.1.0-dev9.1';
+const VERSION='v1.1.0';
 const PREFIX='randomiser-shell:'+self.registration.scope+':';
 const CACHE=PREFIX+VERSION;
 const FILES=['index.html','randomiser-core.js','classroom-tools.js','pwa.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
